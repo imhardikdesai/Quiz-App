@@ -30,7 +30,7 @@ const MapQuizPage = () => {
   }, []);
 
   if (loading) return <div>Loading Questions...</div>;
-  if (!loading && questions.length == 0) return <div>NO Data Found</div>;
+  if (!loading && questions.length === 0) return <div>NO Data Found</div>;
 
   return (
     <div className="container my-3">
