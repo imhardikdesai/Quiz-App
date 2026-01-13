@@ -136,6 +136,18 @@ const QuestionBox = (props) => {
     return (
         <>
             <div className="q-box mx-auto my-5 p-4 text-center">
+                {/* --- Progress bar --- (contribution) */}
+                <div className="progress mb-3" style={{ height: "10px" }}>
+                    <div 
+                        className="progress-bar bg-success" 
+                        role="progressbar" 
+                        style={{ width: `${((next + 1) / len) * 100}%` }} 
+                        aria-valuenow={next + 1} 
+                        aria-valuemin="0" 
+                        aria-valuemax={len}
+                    ></div>
+                </div>
+            <p className="text-muted">Question {next + 1} of {len}</p>
                 <div className="q-box_head">
                     <div className="q-box_timer">{timer}s</div>
                     <div className="q-question" dangerouslySetInnerHTML={{ __html: question }}></div>

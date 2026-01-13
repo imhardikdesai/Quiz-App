@@ -18,15 +18,17 @@ const Scoreboard = (props) => {
         window.location.reload();
     };
 
+    // Contribution
     const handlePlayAgain = () => {
-        setNext(0);
-        setScore({ rightAnswers: 0, wrongAnswers: 0 });
-        setAnswerList([]);
-        setUsedLifelines({
-            fiftyFifty: false,
-            audience: false,
-            showAnswer: false
-        });
+    setNext(0);
+    setScore({ rightAnswers: 0, wrongAnswers: 0 });
+    setAnswerList([]);
+    localStorage.setItem('timer', 30); // Reset the timer specifically
+    setUsedLifelines({
+        fiftyFifty: false,
+        audience: false,
+        revealAnswer: false // Fixed key name to match QuestionBox.jsx
+    });
     };
 
     return (

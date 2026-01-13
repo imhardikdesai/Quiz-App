@@ -83,19 +83,30 @@
 }
 
 /*Style for reveal answer*/
+/* Contribution */
 .revealAnswer {
-    border: 2px solid green;
-    background-color: #d4edda;
+    background-color: #28a745 !important; /* Green highlight */
+    color: white !important;
+    border: 2px solid #1e7e34 !important;
+    animation: pulse 1s infinite;
 }
-  
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+
 /*Style for lifeline buttons*/
 .lifelines button {
+    margin: 5px;
+    background: transparent;
     border: 2px solid #3f4468b5;
     background-color: #7A70ED; 
     color: white;
     padding: 8px 16px;
     margin-right: 10px;
-    border-radius: 8px;
+    border-radius: 20px;
     margin-top: 10px;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -137,9 +148,9 @@
 .bar-container {
     flex: 1;
     background-color: #eee;
-    border-radius: 8px;
+    border-radius: 5px;
     overflow: hidden;
-    height: 22px;
+    height: 20px;
 }
   
 .bar-fill {
@@ -151,4 +162,5 @@
     padding-right: 5px;
     border-radius: 8px;
     transition: width 0.6s ease;
+    line-height: 20px;
 }

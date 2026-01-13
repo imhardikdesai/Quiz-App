@@ -26,8 +26,12 @@ const QuizState = (props) => {
         setLoading(false);
     };
 
+    // Add a check to prevent fetching an empty URL (around line 28)
     useEffect(() => {
+    if (url !== '') {
+        setLoading(true);
         fetchQuestions(url);
+    }
     }, [url]);
 
 
