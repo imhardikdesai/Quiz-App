@@ -1,0 +1,8 @@
+.gitignore
+.git
+.dockerignore
+Dockerfile.Multistage
+CONTRIBUTING.md
+README.md
+node_modules
+build
