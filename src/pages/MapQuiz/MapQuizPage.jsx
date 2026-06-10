@@ -1,32 +1,28 @@
-import React, { useState, useEffect } from 'react';
-import { Text } from '@chakra-ui/react';
+import React, { useState } from 'react';
+import { Text, Button } from '@chakra-ui/react';
+import { Link as RouterLink } from 'react-router-dom';
 import MapComponent from '../../components/MapComponent/MapComponent';
+import mapQuestions from '../../data/mapQuestions.json';
 
 const MapQuizPage = () => {
-  const [questions, setQuestions] = useState([]);
-  // eslint-disable-next-line no-unused-vars
   const [location, setLocation] = useState(null);
-
-  useEffect(() => {
-    const fetchQuestions = async () => {
-      try {
-        const res = await fetch('https://map-api-production.up.railway.app/questions');
-        const data = await res.json();
-        setQuestions(data);
-      } catch (err) {
-        console.error(err);
-      }
-    };
-    fetchQuestions();
-  }, []);
-
-  if (!questions.length) return <div>Loading Questions...</div>;
 
   return (
     <div className="container my-3">
-      <Text mb={4} fontSize="4xl">Map Quiz</Text>
+      <Text mb={2} fontSize="4xl">Map Quiz</Text>
+      <Text mb={4} color="gray.600">
+        Click on the map to place your guess, submit your answer, then move to the next question.
+      </Text>
+      <Button as={RouterLink} to="/" variant="outline" size="sm" mb={4}>
+        Back to Home
+      </Button>
       <hr />
-      <MapComponent questions={questions} setLocation={setLocation} />
+      <MapComponent questions={mapQuestions} setLocation={setLocation} />
+      {location && (
+        <Text mt={2} fontSize="sm" color="gray.500">
+          Selected: {location.lat.toFixed(4)}, {location.lng.toFixed(4)}
+        </Text>
+      )}
     </div>
   );
 };

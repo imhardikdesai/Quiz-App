@@ -50,9 +50,9 @@ const Home = () => {
                         <Form handleSubmit={handleSubmit} onChange={onChange} />
                         <hr />
                         <Text mb={'2'} fontSize='2xl'>Or try Map Quiz!</Text>
-                        <Link to="/map">
-                            <Button colorScheme="teal">Go to Map Quiz</Button>
-                        </Link>
+                        <Button as={Link} to="/map" colorScheme="teal">
+                            Go to Map Quiz
+                        </Button>
                     </div>
                     :
                     <QuizArea />
