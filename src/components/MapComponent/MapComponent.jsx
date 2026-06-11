@@ -77,11 +77,19 @@ const MapComponent = ({ questions, setLocation }) => {
     if (currentQuestionIndex < questions.length - 1) {
       setCurrentQuestionIndex((prev) => prev + 1);
       setSelectedLocation(null);
+      setLocation(null);
       setDistance(null);
       setScore(null);
       setSubmitted(false);
     } else {
       alert(`Quiz finished! Total score: ${totalScore}`);
+      setCurrentQuestionIndex(0);
+      setSelectedLocation(null);
+      setLocation(null);
+      setDistance(null);
+      setScore(null);
+      setSubmitted(false);
+      setTotalScore(0);
     }
   };
 
@@ -142,6 +150,13 @@ const MapComponent = ({ questions, setLocation }) => {
                 ) : (
                   <div>Your guess — click Submit Answer</div>
                 )}
+              </Popup>
+            </Marker>
+          )}
+          {submitted && currentQuestion && (
+            <Marker position={[currentQuestion.correctLocation.lat, currentQuestion.correctLocation.lng]}>
+              <Popup>
+                Correct Location: {currentQuestion.question.replace('Where is ', '').replace('?', '')}
               </Popup>
             </Marker>
           )}
