@@ -1,0 +1,22 @@
+[
+  {
+    "question": "Where is the Eiffel Tower?",
+    "correctLocation": { "lat": 48.8584, "lng": 2.2945 }
+  },
+  {
+    "question": "Where is the Statue of Liberty?",
+    "correctLocation": { "lat": 40.6892, "lng": -74.0445 }
+  },
+  {
+    "question": "Where is the Great Pyramid of Giza?",
+    "correctLocation": { "lat": 29.9792, "lng": 31.1342 }
+  },
+  {
+    "question": "Where is the Taj Mahal?",
+    "correctLocation": { "lat": 27.1751, "lng": 78.0421 }
+  },
+  {
+    "question": "Where is the Sydney Opera House?",
+    "correctLocation": { "lat": -33.8568, "lng": 151.2153 }
+  }
+]

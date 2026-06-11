@@ -13,7 +13,7 @@ import {
 import { HamburgerIcon, CloseIcon, InfoIcon } from '@chakra-ui/icons';
 import logo from './../../Assets/logo.png';
 import { Link as ReachLink } from 'react-router-dom';
-import { FaHome } from 'react-icons/fa'; // Import the FaHome icon from react-icons/fa
+import { FaHome, FaMapMarkedAlt } from 'react-icons/fa';
 
 export default function BetterNavbar() {
   const { isOpen, onOpen, onClose } = useDisclosure();
@@ -58,6 +58,18 @@ export default function BetterNavbar() {
                 py={1}
                 rounded="md"
                 _hover={{ textDecoration: 'none' }}
+                to="/map"
+              >
+                <HStack>
+                  <FaMapMarkedAlt />
+                  <Text fontWeight="bold">Map Quiz</Text>
+                </HStack>
+              </ReachLink>
+              <ReachLink
+                px={2}
+                py={1}
+                rounded="md"
+                _hover={{ textDecoration: 'none' }}
                 to="/about"
               >
                 <HStack>
@@ -82,6 +94,18 @@ export default function BetterNavbar() {
                 <HStack>
                   <FaHome /> {/* Use the FaHome icon */}
                   <Text fontWeight="bold">Home</Text>
+                </HStack>
+              </ReachLink>
+              <ReachLink
+                px={2}
+                py={1}
+                rounded="md"
+                _hover={{ textDecoration: 'none' }}
+                to="/map"
+              >
+                <HStack>
+                  <FaMapMarkedAlt />
+                  <Text fontWeight="bold">Map Quiz</Text>
                 </HStack>
               </ReachLink>
               <ReachLink
